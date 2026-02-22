@@ -74,6 +74,9 @@ with open(out, 'w') as w:
             w.write(f'>{uid}\n{seqs[uid]}\n'); written += 1; total_bp += len(seqs[uid])
 print(f"  {hap}: {written} seqs, {total_bp:,} bp -> {out}")
 PYEOF
+    # 建 fai 索引（Step 6 ragtag_agp2fa.py 用 pysam 按名称取序列时依赖此索引）
+    ${SAMTOOLS} faidx "${OUT_FA}"
+    log_info "  ${HAP}: fai index built"
     mark_done "${TAG}"
 done
 
